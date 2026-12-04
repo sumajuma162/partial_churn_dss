@@ -1,0 +1,4 @@
+-r requirements.txt
+scikit-learn>=1.5
+shap>=0.45
+joblib>=1.3

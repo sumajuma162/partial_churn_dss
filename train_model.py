@@ -131,8 +131,7 @@ def main():
     out = pd.DataFrame({
         "S/N": df["S/N"], "MTANDAO": df["MTANDAO"], "GENDER": df["GENDER"],
         "REGISTRATION": df["REGISTRATION"], "TENURE": df["TENURE"], "TENURE_CLASS_LABEL": df["TENURE_CLASS_LABEL"],
-        "UNIVERSITY": df["UNIVERSITY"], "DEGREE": df["DEGREE"], "EARNINGS": df["EARNINGS"], "AGE": df["AGE"],
-    })
+    })  # university, degree, earnings and age are left out: the study excluded them (unbalanced categories)
     for c in FEATURES[1:13]:
         out[c] = df[c]
     for c in BEHAVIOUR:  # behaviour answers as given, strongly agree/disagree merged

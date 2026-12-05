@@ -104,5 +104,6 @@ train_model.py         rebuilds the model files
 - **The model was trained on Tigo customers.** Other operators can be scored but are labelled less reliable.
 - **Missing answers** are filled with the study's most common answer, which for most items is "not agree", so blanks push risk up.
 - **Question wording** on the Assess page paraphrases the variable names; replace `STATEMENT` in `dss/core.py` with the questionnaire's exact wording.
+- **Only the study's variables are used**: gender, tenure and the twelve service items (plus the operator and behaviour items when present). University, degree, earnings, age and similar columns are ignored, as in the analysis, because their categories are heavily unbalanced (for example 98.5% of respondents are aged 18-35).
 - **Tenure** is counted from the registration year to the reference year 2024, as in the study; the import page lets you change the year.
 - **Sessions:** uploaded data, simulations, saved assessments and knowledge-base edits live in the user's session and are gone after a browser refresh. To change the default actions for everyone, edit `KB_DEFAULT` in `dss/core.py`.

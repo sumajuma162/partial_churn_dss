@@ -152,7 +152,8 @@ def customer_detail(d: Dataset, idx: int):
     top = top_list(r)
     st.subheader(f"Customer {r['id']}")
     meta = [r["op"]] if d.has_op else []
-    meta += [f"{c[5:].title()}: {r[c]}" for c in d.df.columns if c.startswith("seg__")]
+    meta += [f"{r['gender'].capitalize() if r['gender'] else 'Gender missing'}",
+             f"tenure {r['ten_c'].lower()}" + (f" ({r['ten_y']:g} years)" if pd.notna(r['ten_y']) else "")]
     if "split" in r and isinstance(r.get("split"), str):
         meta.append("in the model's test set" if r["split"] == "test" else "in the model's training set")
     if meta:

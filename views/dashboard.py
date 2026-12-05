@@ -62,7 +62,6 @@ def render():
         opts = {"Tenure": "ten_c", "Gender": "gender"}
         if d.has_op:
             opts["Operator"] = "op"
-        opts.update({c[5:].title(): c for c in df.columns if c.startswith("seg__")})
         seg = st.selectbox("Segment by", list(opts), key="dash_seg")
         col = opts[seg]
         g = df.assign(_g=df[col].fillna("(missing)").astype(str).str.capitalize()).groupby("_g").agg(Customers=("pred", "size"), Rate=("pred", "mean")).reset_index()

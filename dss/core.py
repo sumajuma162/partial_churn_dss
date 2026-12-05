@@ -187,6 +187,10 @@ def behaviour_score(df: pd.DataFrame) -> pd.Series:
 
 
 # ------------------------------------------------------------------ datasets
+# Attributes dropped in the study because their categories are unbalanced: never shown as segments.
+EXCLUDED_ATTRIBUTES = ("UNIVERSITY", "DEGREE", "EARNINGS")
+
+
 @dataclass
 class Dataset:
     name: str
@@ -248,7 +252,7 @@ def _study_frame() -> pd.DataFrame:
         df[f] = s[f].where(s[f].isin(["A", "F", "D"]), None)
     for f in ["PAST_FREQUENCY", "FUTURE_FREQUENCY"]:
         df[f] = s[f]
-    for c in ["UNIVERSITY", "DEGREE", "EARNINGS", "AGE"]:
+    for c in ["AGE"]:  # UNIVERSITY, DEGREE and EARNINGS were dropped in the study (unbalanced categories)
         df["seg__" + c.title()] = s[c].fillna("(missing)")
     df["obs_score"], df["obs"], df["split"] = s["TOTAL_SCORE"], s["CLASS"], s["SPLIT"]
     return df
@@ -262,7 +266,7 @@ def study_dataset() -> Dataset:
          "tenure": {"column": f"REGISTRATION (reference year {REFERENCE_YEAR})", "missing": int(df.ten_y.isna().sum()), "bad": 0},
          "notes": ["The study's cleaned dataset. Missing answers were filled with the most common answer, as in the analysis."]}
     return Dataset("Study sample, 529 Tigo customers", "study", df, S, True,
-                   ["University", "Degree", "Earnings", "Age"], q, ["TIGO"])
+                   ["Age"], q, ["TIGO"])
 
 
 # ------------------------------------------------------------------ data import
@@ -376,7 +380,7 @@ def build_from_upload(raw: pd.DataFrame, name: str, mapping: dict, ref_year: int
     used = {v for v in mapping.values() if v}
     seg_cols = []
     for c in raw.columns:
-        if c in used:
+        if c in used or any(w in str(c).upper() for w in EXCLUDED_ATTRIBUTES):
             continue
         v = raw[c].dropna().astype(str).str.strip().str.upper()
         if v.nunique() >= 2 and v.nunique() <= 25 and len(v) >= .5 * n:
